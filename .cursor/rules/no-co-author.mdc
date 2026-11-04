@@ -1,0 +1,12 @@
+---
+description: Nooit als co-author op commits van dit project
+alwaysApply: true
+---
+
+# Geen co-author
+
+De AI mag nooit als co-author van dit project staan.
+
+- Voeg nooit een `Co-authored-by` trailer toe aan commitberichten.
+- Zet de AI niet in auteurs, contributors, credits, README, package metadata of vergelijkbare vermeldingen.
+- Laat bestaande co-author vermeldingen staan tenzij de gebruiker expliciet vraagt ze te verwijderen.

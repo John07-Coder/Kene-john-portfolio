@@ -71,6 +71,35 @@ export const projects = [
       },
     ],
   },
+  {
+    title: 'GeldGrip',
+    summary:
+      'Persoonlijk financieel dashboard. Je houdt netto-inkomen, vaste lasten en losse uitgaven bij, en stelt per categorie een maandbudget in. De app waarschuwt als een budget bijna op is of wordt overschreden. Een voorspelling toont het verwachte overschot over 3, 6 of 12 maanden. In de simulator probeer je een ander inkomen of extra lasten uit, zonder je opgeslagen gegevens te wijzigen.',
+    github: 'https://github.com/John07-Coder/GeldGrip',
+    tags: ['Laravel', 'Tailwind CSS', 'Chart.js'],
+    shots: [
+      {
+        src: asset('projects/geldgrip/dashboard.jpg'),
+        alt: 'GeldGrip-dashboard met netto-inkomen, vaste lasten, uitgaven, resterend budget en een categorieverdeling',
+        label: 'Dashboard',
+      },
+      {
+        src: asset('projects/geldgrip/budgetten.jpg'),
+        alt: 'Budgetten per categorie met voortgangsbalken en een waarschuwing dat Kleding het budget overschrijdt',
+        label: 'Budgetten',
+      },
+      {
+        src: asset('projects/geldgrip/voorspelling.jpg'),
+        alt: 'Financiële voorspelling over zes maanden met een lijngrafiek van het verwachte overschot',
+        label: 'Voorspelling',
+      },
+      {
+        src: asset('projects/geldgrip/simulator.jpg'),
+        alt: 'Budgetsimulator waarin een hoger inkomen wordt uitgeprobeerd, met een live vergelijking van het resterende budget',
+        label: 'Simulator',
+      },
+    ],
+  },
 ]
 
 export const skills = [

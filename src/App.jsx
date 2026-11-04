@@ -152,8 +152,9 @@ export default function App() {
           </p>
           <p className="hero__lead hero-enter" style={{ '--d': '380ms' }}>
             Tweedejaars student Software Development. Ik bouw webapps met PHP,
-            Laravel en React — van een kapsalon waar je online boekt tot een
-            helpdesk met rollen — en leer daarnaast .NET, cybersecurity en cloud.
+            Laravel en React — van een kapsalon waar je online boekt en een
+            helpdesk met rollen tot GeldGrip, een financieel dashboard — en
+            leer daarnaast .NET, cybersecurity en cloud.
           </p>
           <div className="hero__actions hero-enter" style={{ '--d': '480ms' }}>
             <a className="btn btn--solid" href="#projecten">
@@ -193,9 +194,9 @@ export default function App() {
                 <h3>Wat ik nu doe</h3>
                 <p>
                   Ik bouw met PHP en Laravel aan de backend, en met React, HTML
-                  en CSS aan de voorkant. Twee van die apps staan op GitHub:
-                  Kapsalon De Knip en een ticket-systeem met drie rollen.
-                  Daarnaast leer ik .NET.
+                  en CSS aan de voorkant. Drie van die apps staan op GitHub:
+                  Kapsalon De Knip, een ticket-systeem met drie rollen en
+                  GeldGrip, een financieel dashboard. Daarnaast leer ik .NET.
                 </p>
               </article>
               <article data-reveal style={{ '--stagger': 2 }}>
@@ -232,7 +233,7 @@ export default function App() {
         <section id="projecten" className="section">
           <div className="section__head" data-reveal>
             <p className="eyebrow">Projecten</p>
-            <h2>Twee apps die ik zelf heb gebouwd.</h2>
+            <h2>Drie apps die ik zelf heb gebouwd.</h2>
           </div>
           <div className="projects">
             {projects.map((project, index) => (
