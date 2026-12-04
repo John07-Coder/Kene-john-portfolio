@@ -103,7 +103,7 @@ export const projects = [
   {
     title: 'SplitPay',
     summary:
-      'Deel een rekening met een groep. Iedereen ziet dezelfde uitgaven, in euro’s. Je verdeelt gelijk, in procenten of handmatig, en de app rekent uit wie nog moet betalen. Een herinnering gaat alleen over een openstaande schuld in die groep. Op een telefoon filter je uitgaven op wie betaalde en op een datum.',
+      'Deel een rekening met een groep. Iedereen ziet dezelfde uitgaven, in euro’s. Je verdeelt gelijk of handmatig, en de app rekent uit wie nog moet betalen. Een herinnering gaat alleen over een openstaande schuld in die groep. Op een telefoon filter je uitgaven op wie betaalde en op een datum.',
     github: 'https://splitpay.kenejohn.com',
     linkLabel: 'Open de app',
     tags: ['C#', 'ASP.NET', 'SQLite'],
@@ -114,18 +114,18 @@ export const projects = [
         label: 'Intro',
       },
       {
-        src: asset('projects/splitpay/groep.jpg'),
-        alt: 'Groep Weekend Antwerpen met saldi, een categoriebalk en een voorstel wie wie betaalt',
+        src: asset('projects/splitpay/groep.png'),
+        alt: 'Groep Weekend Antwerpen in het lichte thema, met een saldo van 65 euro dat je terugkrijgt',
         label: 'Groep',
       },
       {
         src: asset('projects/splitpay/verdeling.png'),
-        alt: 'Verdeling in procenten voor Sam, Alex en Noor, met een voorbeeld vóór het opslaan',
+        alt: 'Gelijke verdeling vóór het opslaan, met 32,50 euro voor Noor, Sam en Alex',
         label: 'Verdeling',
       },
       {
         src: asset('projects/splitpay/filters.png'),
-        alt: 'Filters op een telefoon om uitgaven te beperken op wie betaalde en op een datum',
+        alt: 'Filters op een telefoon in het lichte thema, om uitgaven te beperken op wie betaalde en op een datum',
         label: 'Filters',
       },
     ],
