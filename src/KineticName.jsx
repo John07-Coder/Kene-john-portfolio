@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 const LINES = ['KENE', 'JOHN']
-const LIME = '#e23b12'
+const ORANGE = '#e23b12'
 const MAGENTA = '#c026d3'
 
 export default function KineticName() {
@@ -20,45 +20,52 @@ export default function KineticName() {
     let raf = 0
     let hovering = false
     let visible = true
+    let lifted = false
     let box = { left: 0, top: 0, width: 1, height: 1 }
 
-    const paint = () => {
+    const paint = (now) => {
+      const wave = now / 420
+
       for (const el of chars) {
         const index = Number(el.dataset.i)
         const line = Number(el.dataset.li)
         const len = Number(el.dataset.len)
+        const slot = index + line * 5
+        const shift = Math.sin(wave - slot * 0.72)
+
+        if (shift > 0.45) el.style.color = MAGENTA
+        else if (shift > -0.2) el.style.color = ORANGE
+        else el.style.color = ''
+
+        if (!hovering) continue
+
         const nx = (index + 0.5) / len
         const ny = (line + 0.5) / LINES.length
         const dist = Math.hypot(mouse.x - nx, (mouse.y - ny) * 1.35)
         const energy = Math.max(0, 1 - dist / 0.64)
-        const hot = energy > 0.18
-        const flag = hot ? '1' : '0'
         const lift = -energy * 12
         const rot = (nx - 0.5) * energy * 4
         const scale = 1 + energy * 0.05
-
         el.style.transform = `translate3d(0, ${lift.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
-        if (el.dataset.hot !== flag) {
-          el.dataset.hot = flag
-          el.style.color = hot ? ((index + line) % 2 === 0 ? LIME : MAGENTA) : ''
-        }
       }
-    }
 
-    const loop = () => {
-      paint()
-      raf = requestAnimationFrame(loop)
+      if (hovering) {
+        lifted = true
+      } else if (lifted) {
+        lifted = false
+        for (const el of chars) el.style.transform = ''
+      }
+
+      raf = requestAnimationFrame(paint)
     }
 
     const start = () => {
-      if (!hovering || !visible) return
+      if (!visible) return
       cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(loop)
+      raf = requestAnimationFrame(paint)
     }
 
-    const stop = () => {
-      cancelAnimationFrame(raf)
-    }
+    const stop = () => cancelAnimationFrame(raf)
 
     const onEnter = (event) => {
       box = wrap.getBoundingClientRect()
@@ -66,7 +73,6 @@ export default function KineticName() {
       mouse.x = (event.clientX - box.left) / (box.width || 1)
       mouse.y = (event.clientY - box.top) / (box.height || 1)
       wrap.classList.add('kinetic--live')
-      start()
     }
 
     const onMove = (event) => {
@@ -76,13 +82,7 @@ export default function KineticName() {
 
     const onLeave = () => {
       hovering = false
-      stop()
       wrap.classList.remove('kinetic--live')
-      for (const el of chars) {
-        el.style.transform = ''
-        el.style.color = ''
-        delete el.dataset.hot
-      }
     }
 
     const onVisibility = (entries) => {
@@ -97,9 +97,10 @@ export default function KineticName() {
     wrap.addEventListener('pointerenter', onEnter)
     wrap.addEventListener('pointermove', onMove)
     wrap.addEventListener('pointerleave', onLeave)
+    start()
 
     return () => {
-      cancelAnimationFrame(raf)
+      stop()
       observer.disconnect()
       wrap.removeEventListener('pointerenter', onEnter)
       wrap.removeEventListener('pointermove', onMove)

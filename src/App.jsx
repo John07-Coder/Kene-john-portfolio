@@ -6,6 +6,7 @@ import Glow from './components/Glow.jsx'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Projects from './components/Projects.jsx'
+import Ribbon from './components/Ribbon.jsx'
 import Stack from './components/Stack.jsx'
 import { useReveal } from './hooks/useReveal.js'
 
@@ -18,6 +19,7 @@ export default function App() {
       <Header />
       <main id="top">
         <Hero />
+        <Ribbon />
         <About />
         <Projects />
         <Stack />
