@@ -20,7 +20,6 @@ export default function KineticName() {
     let raf = 0
     let hovering = false
     let visible = true
-    let lifted = false
     let box = { left: 0, top: 0, width: 1, height: 1 }
 
     const paint = (now) => {
@@ -37,23 +36,21 @@ export default function KineticName() {
         else if (shift > -0.2) el.style.color = ORANGE
         else el.style.color = ''
 
-        if (!hovering) continue
+        const tilt = Math.max(0, shift) * 28
+        let transform = `rotateX(${tilt.toFixed(2)}deg)`
 
-        const nx = (index + 0.5) / len
-        const ny = (line + 0.5) / LINES.length
-        const dist = Math.hypot(mouse.x - nx, (mouse.y - ny) * 1.35)
-        const energy = Math.max(0, 1 - dist / 0.64)
-        const lift = -energy * 12
-        const rot = (nx - 0.5) * energy * 4
-        const scale = 1 + energy * 0.05
-        el.style.transform = `translate3d(0, ${lift.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
-      }
+        if (hovering) {
+          const nx = (index + 0.5) / len
+          const ny = (line + 0.5) / LINES.length
+          const dist = Math.hypot(mouse.x - nx, (mouse.y - ny) * 1.35)
+          const energy = Math.max(0, 1 - dist / 0.64)
+          const lift = -energy * 12
+          const rot = (nx - 0.5) * energy * 4
+          const scale = 1 + energy * 0.05
+          transform = `translate3d(0, ${lift.toFixed(2)}px, 0) rotateX(${tilt.toFixed(2)}deg) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`
+        }
 
-      if (hovering) {
-        lifted = true
-      } else if (lifted) {
-        lifted = false
-        for (const el of chars) el.style.transform = ''
+        el.style.transform = transform
       }
 
       raf = requestAnimationFrame(paint)

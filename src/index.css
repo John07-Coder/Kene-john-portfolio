@@ -393,32 +393,19 @@ button {
   display: flex;
   flex-direction: column;
   user-select: none;
+  perspective: 900px;
 }
 
 .kinetic__line {
   display: flex;
   line-height: 0.86;
+  transform-style: preserve-3d;
 }
 
 .kinetic__char {
   display: block;
-  animation: kineticIdle 3.4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 90ms);
-}
-
-.kinetic--live .kinetic__char,
-.kinetic.is-paused .kinetic__char {
-  animation: none;
-}
-
-@keyframes kineticIdle {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -7px, 0);
-  }
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
 }
 
 .ribbon {
@@ -704,13 +691,23 @@ button {
   outline-offset: 3px;
 }
 
+.project-tilt {
+  perspective: 1400px;
+}
+
 .project {
   display: grid;
   background: var(--bg-elev);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.5s var(--ease);
+}
+
+.project.is-tilting {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.08s linear;
 }
 
 .project:hover {
@@ -785,7 +782,16 @@ button {
 }
 
 .project--enter {
-  animation: rise 0.55s var(--ease) both;
+  animation: projectIn 0.55s var(--ease) both;
+}
+
+@keyframes projectIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .project__body h3 {
