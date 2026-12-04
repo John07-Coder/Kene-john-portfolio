@@ -100,6 +100,35 @@ export const projects = [
       },
     ],
   },
+  {
+    title: 'SplitPay',
+    summary:
+      'Deel een rekening met een groep. Iedereen ziet dezelfde uitgaven, in euro’s. Je verdeelt gelijk, in procenten of handmatig, en de app rekent uit wie nog moet betalen. Een herinnering gaat alleen over een openstaande schuld in die groep. Op een telefoon filter je uitgaven op wie betaalde en op een datum.',
+    github: 'https://github.com/John07-Coder/SplitPay',
+    tags: ['C#', 'ASP.NET', 'SQLite'],
+    shots: [
+      {
+        src: asset('projects/splitpay/intro.png'),
+        alt: 'Introductie van SplitPay met de tekst Houd bij wie wat betaalde en knoppen om een account te maken of in te loggen',
+        label: 'Intro',
+      },
+      {
+        src: asset('projects/splitpay/groep.jpg'),
+        alt: 'Groep Weekend Antwerpen met saldi, een categoriebalk en een voorstel wie wie betaalt',
+        label: 'Groep',
+      },
+      {
+        src: asset('projects/splitpay/verdeling.png'),
+        alt: 'Verdeling in procenten voor Sam, Alex en Noor, met een voorbeeld vóór het opslaan',
+        label: 'Verdeling',
+      },
+      {
+        src: asset('projects/splitpay/filters.png'),
+        alt: 'Filters op een telefoon om uitgaven te beperken op wie betaalde en op een datum',
+        label: 'Filters',
+      },
+    ],
+  },
 ]
 
 export const skills = [

@@ -21,9 +21,9 @@ export default function About() {
             <h3>Wat ik nu doe</h3>
             <p>
               Ik bouw met PHP en Laravel aan de backend, en met React, HTML en
-              CSS aan de voorkant. Drie van die apps staan op GitHub: Kapsalon
-              De Knip, een ticket-systeem met drie rollen en GeldGrip, een
-              financieel dashboard. Daarnaast leer ik .NET.
+              CSS aan de voorkant. Vier van die apps staan op GitHub: Kapsalon
+              De Knip, een ticket-systeem met drie rollen, GeldGrip en SplitPay,
+              om een rekening met een groep te delen. Daarnaast leer ik .NET.
             </p>
           </article>
           <article data-reveal style={{ '--stagger': 2 }}>

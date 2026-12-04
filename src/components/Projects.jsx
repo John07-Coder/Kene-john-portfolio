@@ -13,7 +13,7 @@ export default function Projects() {
       <div className="projects__top">
         <SectionHead
           eyebrow="Projecten"
-          title="Drie apps die ik zelf heb gebouwd."
+          title="Vier apps die ik zelf heb gebouwd."
           titleId="projecten-titel"
         />
         <Pagination

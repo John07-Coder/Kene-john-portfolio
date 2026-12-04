@@ -18,8 +18,8 @@ export default function Hero() {
       <p className="hero__lead hero-enter" style={{ '--d': '380ms' }}>
         Tweedejaars student Software Development. Ik bouw webapps met PHP,
         Laravel en React — van een kapsalon waar je online boekt en een
-        helpdesk met rollen tot GeldGrip, een financieel dashboard — en leer
-        daarnaast .NET, cybersecurity en cloud.
+        helpdesk met rollen tot GeldGrip en SplitPay, om een rekening met een
+        groep te delen — en leer daarnaast .NET, cybersecurity en cloud.
       </p>
       <div className="hero__actions hero-enter" style={{ '--d': '480ms' }}>
         <a className="btn btn--solid" href="#projecten">
