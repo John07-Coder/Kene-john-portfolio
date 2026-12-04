@@ -40,7 +40,7 @@ export default function ProjectCard({ project, index }) {
           ))}
         </ul>
         <a className="btn btn--ghost" href={project.github} target="_blank" rel="noreferrer">
-          Bekijk op GitHub
+          {project.linkLabel ?? 'Bekijk op GitHub'}
         </a>
       </div>
     </article>

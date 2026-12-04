@@ -104,7 +104,8 @@ export const projects = [
     title: 'SplitPay',
     summary:
       'Deel een rekening met een groep. Iedereen ziet dezelfde uitgaven, in euro’s. Je verdeelt gelijk, in procenten of handmatig, en de app rekent uit wie nog moet betalen. Een herinnering gaat alleen over een openstaande schuld in die groep. Op een telefoon filter je uitgaven op wie betaalde en op een datum.',
-    github: 'https://github.com/John07-Coder/SplitPay',
+    github: 'https://splitpay.kenejohn.com',
+    linkLabel: 'Open de app',
     tags: ['C#', 'ASP.NET', 'SQLite'],
     shots: [
       {
