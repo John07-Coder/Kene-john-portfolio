@@ -1,9 +1,9 @@
 :root {
-  --bg: #07080a;
-  --bg-elev: #101216;
-  --line: rgba(242, 240, 234, 0.1);
-  --text: #f2f0ea;
-  --muted: #9b9f96;
+  --bg: #2c3340;
+  --bg-elev: #3a4252;
+  --line: rgba(244, 241, 234, 0.18);
+  --text: #f6f3ec;
+  --muted: #c5c9c0;
   --accent: #c8f542;
   --accent-2: #ff4fd8;
   --accent-ink: #10140a;
