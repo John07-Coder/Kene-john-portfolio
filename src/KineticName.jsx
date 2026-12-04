@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 
 const LINES = ['KENE', 'JOHN']
-const LIME = '#c8f542'
-const MAGENTA = '#ff4fd8'
+const LIME = '#e23b12'
+const MAGENTA = '#c026d3'
 
 export default function KineticName() {
   const wrapRef = useRef(null)
