@@ -24,7 +24,7 @@ export default function KineticName() {
     let box = { left: 0, top: 0, width: 1, height: 1 }
 
     const paint = (now) => {
-      const wave = now / 420
+      const wave = now / 1600
 
       for (const el of chars) {
         const index = Number(el.dataset.i)
