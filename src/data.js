@@ -80,7 +80,7 @@ export const projects = [
     shots: [
       {
         src: asset('projects/geldgrip/dashboard.jpg'),
-        alt: 'GeldGrip-dashboard met netto-inkomen, vaste lasten, uitgaven, resterend budget en een categorieverdeling',
+        alt: 'Vernieuwd GeldGrip-overzicht met oranje resterend budget, netto-inkomen, vaste lasten, losse uitgaven en ronde snelacties',
         label: 'Dashboard',
       },
       {
