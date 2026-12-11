@@ -13,17 +13,39 @@ export default function Contact() {
     setFields((current) => ({ ...current, [name]: value }))
   }
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault()
-    if (honey !== '') return
+    if (honey !== '' || status === 'sending') return
 
-    const subject = encodeURIComponent(`Bericht via portfolio van ${fields.name}`)
-    const body = encodeURIComponent(
-      `Naam: ${fields.name}\nE-mail: ${fields.email}\n\n${fields.message}`,
-    )
-    setFields(empty)
-    setStatus('sent')
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`
+    setStatus('sending')
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: fields.name,
+            email: fields.email,
+            message: fields.message,
+            _subject: `Bericht via portfolio van ${fields.name}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        },
+      )
+      const result = await response.json()
+      if (!response.ok || String(result.success) !== 'true') {
+        throw new Error(result.message || 'Versturen lukte niet.')
+      }
+      setFields(empty)
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -33,8 +55,7 @@ export default function Contact() {
         <h2 id="contact-titel">Zin om iets te bouwen?</h2>
         <p className="contact__text">
           Open voor stage, een bijbaan of een junior opdracht. Vul het formulier
-          in. Je mailprogramma opent daarna met het bericht, klaar om te
-          versturen.
+          in en klik op verstuur. Het bericht komt dan direct in mijn inbox.
         </p>
         <form className="contact-form" onSubmit={onSubmit}>
           <label>
@@ -81,15 +102,19 @@ export default function Contact() {
               onChange={(event) => setHoney(event.target.value)}
             />
           </label>
-          <button className="btn btn--solid" type="submit">
-            Verstuur bericht
+          <button className="btn btn--solid" type="submit" disabled={status === 'sending'}>
+            {status === 'sending' ? 'Bezig met versturen' : 'Verstuur bericht'}
           </button>
-          <p className="form-status" role="status">
-            {status === 'sent' &&
-              'Je mailprogramma is geopend. Verstuur dat bericht, dan komt het bij mij aan.'}
+          <p
+            className={`form-status${status === 'error' ? ' form-status--error' : ''}`}
+            role="status"
+          >
+            {status === 'sent' && 'Verstuurd. Ik heb je bericht ontvangen.'}
+            {status === 'error' &&
+              'Versturen lukte niet. Probeer het nog een keer.'}
           </p>
           <p className="contact__fallback">
-            Lukt het mailprogramma niet? Mail dan naar{' '}
+            Liever zelf mailen? Stuur dan naar{' '}
             <a href={`mailto:${profile.email}`}>{profile.email}</a>.
           </p>
         </form>
