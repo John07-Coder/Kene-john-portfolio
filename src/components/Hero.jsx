@@ -13,7 +13,7 @@ export default function Hero() {
       </p>
       <KineticName />
       <p className="hero__hint hero-enter" style={{ '--d': '320ms' }}>
-        Beweeg door de letters
+        Over mij!
       </p>
       <p className="hero__lead hero-enter" style={{ '--d': '380ms' }}>
         Tweedejaars student Software Development. Ik bouw webapps met PHP,

@@ -159,11 +159,11 @@ export const directions = [
   {
     kicker: '01',
     title: 'Cybersecurity',
-    text: 'Ik wil begrijpen hoe software écht veilig blijft: authenticatie, rechten, logging en hoe je gaten voorkomt in plaats van ze later te dichten.',
+    text: 'Ik vind het interessant hoe een app weerstand biedt aan misbruik. Wie mag inloggen, wie welke gegevens ziet, hoe een sessie beschermd blijft, en wat je vastlegt als iemand iets probeert wat niet mag.',
   },
   {
     kicker: '02',
     title: 'Cloud',
-    text: 'Hoe je apps host, schaalt en onderhoudt. Van deploy tot monitoring — software die niet alleen lokaal werkt, maar ook in productie.',
+    text: 'Mij boeit de laag waar software online blijft. Hoe je een app publiceert, een update uitrolt zonder dat gebruikers er last van hebben, en hoe je merkt dat iets traag wordt of omvalt voordat een klant dat doet.',
   },
 ]

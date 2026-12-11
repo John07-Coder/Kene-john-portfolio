@@ -30,9 +30,8 @@ export default function About() {
             <h3>Waar ik naartoe wil</h3>
             <p>
               Niet alleen features opleveren, maar software die veilig,
-              onderhoudbaar en schaalbaar is. Daarom trekken cybersecurity en
-              cloud me extra: authenticatie, rechten, deploy en de laag achter
-              de interface.
+              onderhoudbaar en schaalbaar is. Cybersecurity en cloud
+              interesseren me: wie wat mag zien, en hoe een app online blijft.
             </p>
           </article>
         </div>

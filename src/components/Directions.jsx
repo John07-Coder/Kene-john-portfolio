@@ -6,7 +6,7 @@ export default function Directions() {
     <section id="richting" className="section" aria-labelledby="richting-titel">
       <SectionHead
         eyebrow="Richting"
-        title="Twee thema’s die ik verder wil trekken."
+        title="Richtingen waar ik in geïnteresseerd ben."
         titleId="richting-titel"
       />
       <div className="directions">
